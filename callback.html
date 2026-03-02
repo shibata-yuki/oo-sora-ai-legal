@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TikTok Auth Callback</title>
+<style>
+body { font-family: sans-serif; max-width: 600px; margin: 80px auto; padding: 0 20px; text-align: center; }
+#code { font-size: 18px; font-family: monospace; background: #f0f0f0; padding: 15px; border-radius: 8px; word-break: break-all; user-select: all; margin: 20px 0; }
+</style>
+</head>
+<body>
+<h1>Authorization Code</h1>
+<p>Copy the code below and paste it into the terminal:</p>
+<div id="code"></div>
+<script>
+const params = new URLSearchParams(window.location.search);
+const code = params.get('code');
+const error = params.get('error');
+if (code) {
+    document.getElementById('code').textContent = code;
+} else if (error) {
+    document.getElementById('code').textContent = 'Error: ' + error + ' - ' + (params.get('error_description') || '');
+} else {
+    document.getElementById('code').textContent = 'No code received';
+}
+</script>
+</body>
+</html>
